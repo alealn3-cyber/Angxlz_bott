@@ -8,7 +8,7 @@ from telegram.ext import Application, CommandHandler, MessageHandler, filters, C
 
 # ==================== CONFIGURACIÓN ====================
 # 1. Token del bot de Telegram
-TOKEN = os.getenv("TOKEN", "")
+TOKEN = os.getenv("TOKEN") or os.getenv("TELEGRAM_TOKEN", "")
 
 # 2. Nombre exacto de la imagen guardada en la misma carpeta del script
 #    Ejemplo: bienvenida.jpg
@@ -120,7 +120,8 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 def main():
     if not TOKEN:
-        raise RuntimeError("Falta la variable de entorno TOKEN. Define TOKEN=tu_token_de_telegram")
+        logging.error("No se encontró el token del bot. Define TOKEN o TELEGRAM_TOKEN antes de iniciar.")
+        return
 
     app = Application.builder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start_command))
