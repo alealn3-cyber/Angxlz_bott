@@ -32,6 +32,17 @@ def get_admin_ids() -> List[int]:
     return DEFAULT_ADMIN_IDS
 
 
+def build_welcome_keyboard():
+    return InlineKeyboardMarkup(
+        [
+            [
+                InlineKeyboardButton("👤 Dueño", url="https://t.me/Angxlsz"),
+                InlineKeyboardButton("🛒 Comprar", url="https://t.me/Angxlsz"),
+            ]
+        ]
+    )
+
+
 def build_welcome_caption(first_name: str, user_id: int | None = None) -> str:
     group_name = os.getenv("GROUP_NAME", "ANGXLS DATA")
     owner_username = os.getenv("OWNER_USERNAME", "Angxlz_bot")
@@ -93,13 +104,7 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
         caption = build_welcome_caption(first_name, member.id)
 
-        keyboard = [
-            [
-                InlineKeyboardButton("👤 Dueño", url="https://t.me/Angxlz_bot"),
-                InlineKeyboardButton("🛒 Comprar", url="https://t.me/Angxlz_bot"),
-            ]
-        ]
-        reply_markup = InlineKeyboardMarkup(keyboard)
+        reply_markup = build_welcome_keyboard()
 
         if os.path.exists(NOMBRE_IMAGEN):
             with open(NOMBRE_IMAGEN, "rb") as photo_file:
