@@ -106,14 +106,14 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
                 await update.message.reply_photo(
                     photo=photo_file,
                     caption=caption,
-                    parse_mode="Markdown",
+                    parse_mode="HTML",
                     reply_markup=reply_markup,
                 )
         else:
             logging.warning(f"No se encontró '{NOMBRE_IMAGEN}'. Enviando solo el texto.")
             await update.message.reply_text(
                 text=caption,
-                parse_mode="Markdown",
+                parse_mode="HTML",
                 reply_markup=reply_markup,
             )
 
