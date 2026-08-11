@@ -32,15 +32,15 @@ def get_admin_ids() -> List[int]:
     return DEFAULT_ADMIN_IDS
 
 
-def build_welcome_caption(first_name: str) -> str:
+def build_welcome_caption(first_name: str, user_id: int | None = None) -> str:
     group_name = os.getenv("GROUP_NAME", "ANGXLS DATA")
-    owner_username = os.getenv("OWNER_USERNAME", "usxrdata")
-    group_id = os.getenv("GROUP_ID", "8904952662")
+    owner_username = os.getenv("OWNER_USERNAME", "Angxlz_bot")
+    display_id = user_id if user_id is not None else "N/D"
 
     return (
-        f"👋 ¡Hola, {first_name}! 🌟\n"
+        f"👋 ¡Hola, <code>{first_name}</code>! 🌟\n"
         f"Bienvenido/a a {group_name}\n\n"
-        f"🆔 Grupo: {group_id}\n"
+        f"🆔 Usuario: {display_id}\n\n"
         f"👑 Contacto: @{owner_username}\n\n"
         f"⚠️ Este grupo es exclusivo para interactuar con el bot.\n"
         f"📋 Reglas:\n"
@@ -90,8 +90,8 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
             continue
 
         first_name = member.first_name or "Usxr"
-        
-        caption = build_welcome_caption(first_name)
+
+        caption = build_welcome_caption(first_name, member.id)
 
         keyboard = [
             [
