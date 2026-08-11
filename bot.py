@@ -38,7 +38,7 @@ def build_welcome_caption(first_name: str, user_id: int | None = None) -> str:
     display_id = user_id if user_id is not None else "N/D"
 
     return (
-        f"👋 ¡Hola, <code>{first_name}</code>! 🌟\n"
+        f"👋 ¡Hola, <b><u>{first_name}</u></b>! 🌟\n"
         f"Bienvenido/a a {group_name}\n\n"
         f"🆔 Usuario: {display_id}\n\n"
         f"👑 Contacto: @{owner_username}\n\n"
@@ -95,8 +95,8 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
         keyboard = [
             [
-                InlineKeyboardButton("👤 Dueño", url="https://t.me/usxrdata"),
-                InlineKeyboardButton("🛒 Comprar", url="https://t.me/usxrdata"),
+                InlineKeyboardButton("👤 Dueño", url="https://t.me/Angxlz_bot"),
+                InlineKeyboardButton("🛒 Comprar", url="https://t.me/Angxlz_bot"),
             ]
         ]
         reply_markup = InlineKeyboardMarkup(keyboard)
